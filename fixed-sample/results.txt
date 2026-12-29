@@ -1,0 +1,58 @@
+[pytest-before]
+..FFF                                                                    [100%]
+================================== FAILURES ===================================
+____________________ test_measure_replays_one_sample[None] ____________________
+tests\v1\ec_connector\unit\test_epd_sizing.py:124: in test_measure_replays_one_sample
+    assert seeds == [42, 42]
+E   assert [42, 43] == [42, 42]
+E
+E     At index 1 diff: 43 != 42
+E     Use -v to get more diff
+---------------------------- Captured stdout call -----------------------------
+{"concurrency": 8, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+{"concurrency": 16, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+_________________ test_measure_replays_one_sample[input_lens] _________________
+tests\v1\ec_connector\unit\test_epd_sizing.py:117: in test_measure_replays_one_sample
+    with pytest.raises(SystemExit, match="2"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE SystemExit
+---------------------------- Captured stdout call -----------------------------
+{"concurrency": 8, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+{"concurrency": 16, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+________________ test_measure_replays_one_sample[output_lens] _________________
+tests\v1\ec_connector\unit\test_epd_sizing.py:117: in test_measure_replays_one_sample
+    with pytest.raises(SystemExit, match="2"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE SystemExit
+---------------------------- Captured stdout call -----------------------------
+{"concurrency": 8, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+{"concurrency": 16, "target": {"rps": 1.0, "mean_waiting": 1.0, "backlogged_fraction": 1.0, "window_seconds": 2}, "peers": [{"rps": 1.0, "mean_waiting": 0.0, "backlogged_fraction": 0.0, "window_seconds": 2}]}
+=========================== short test summary info ===========================
+FAILED tests/v1/ec_connector/unit/test_epd_sizing.py::test_measure_replays_one_sample[None]
+FAILED tests/v1/ec_connector/unit/test_epd_sizing.py::test_measure_replays_one_sample[input_lens]
+FAILED tests/v1/ec_connector/unit/test_epd_sizing.py::test_measure_replays_one_sample[output_lens]
+3 failed, 2 passed in 0.35s
+
+[pytest-after]
+.....                                                                    [100%]
+5 passed in 0.31s
+
+[sweeps]
+Seed 6720401: all 960 E and PD length pairs match
+Seed 6720402: all 960 E and PD length pairs match
+Between seeds: 959 of 960 length pairs differ
+Archived length fixtures and simulated workers only. No live benchmark.
+PASS random-mm [(8, 6720401), (16, 6720401), (32, 6720401)] matched exit=0, rates_written=True
+PASS random-mm [(8, 6720402), (16, 6720402), (32, 6720402)] matched exit=0, rates_written=True
+PASS random-mm [(8, 6720401), (16, 6720401), (32, 6720401)] swap exit=2, rates_written=False
+PASS random-mm [(8, 6720401), (16, 6720401), (32, 6720401)] truncate exit=2, rates_written=False
+PASS custom_image [(8, 6720401), (16, 6720401), (32, 6720401)] matched exit=0, rates_written=True
+PASS custom_image [(8, 6720402), (16, 6720402), (32, 6720402)] matched exit=0, rates_written=True
+PASS custom_image [(8, 6720401), (16, 6720401), (32, 6720401)] swap exit=2, rates_written=False
+PASS custom_image [(8, 6720401), (16, 6720401), (32, 6720401)] truncate exit=2, rates_written=False
+
+[archive]
+PASS: 14016 successful requests, 17 runs, isolated calibration, disjoint seeds, frozen hashes, and raw counters
+
+[sizing]
+PASS: four allocations, including a tied optimum, and eight invalid inputs
